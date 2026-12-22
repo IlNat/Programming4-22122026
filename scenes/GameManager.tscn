@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://7abvr2nuuhms"]
+
+[ext_resource type="Script" uid="uid://y5cj3pgkbixx" path="res://scripts/GameManager.cs" id="1_34tde"]
+
+[node name="GameManager" type="Node3D" unique_id=1955454829]
+script = ExtResource("1_34tde")
+
+[node name="EndLayer" type="CanvasLayer" parent="." unique_id=1786952414]
+layer = 20
+
+[node name="EndLabel" type="Label" parent="EndLayer" unique_id=2109089343]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

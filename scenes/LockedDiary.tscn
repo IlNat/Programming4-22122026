@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://byxpcjy1pnpsy"]
+
+[ext_resource type="Script" uid="uid://btkc0luqhainu" path="res://scripts/LockedDiary.cs" id="1_hkhle"]
+[ext_resource type="PackedScene" uid="uid://df7dmjeog87hg" path="res://scenes/ReadingWindow.tscn" id="2_qkfr8"]
+[ext_resource type="PackedScene" uid="uid://cimw81845jwic" path="res://resources/book/medieval_open_book_2.glb" id="3_k0avn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vrlf"]
+size = Vector3(2, 2, 1.5)
+
+[node name="LockedDiary" type="StaticBody3D" unique_id=824504407]
+script = ExtResource("1_hkhle")
+DiaryText = "Текст закртыго дневника, что могло пойти не так?
+"
+ReadingWindowScene = ExtResource("2_qkfr8")
+
+[node name="LockedDiarySketchfab" parent="." unique_id=1593640830 instance=ExtResource("3_k0avn")]
+transform = Transform3D(0.125, 0, 0, 0, 1.4906101e-09, 0.125, 0, -0.125, 1.4906101e-09, 0, 0, 0)
+
+[node name="LockedDiaryCollision" type="CollisionShape3D" parent="." unique_id=1401484308]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, -0.0028839111, 0.124176025, 0.0018844604)
+shape = SubResource("BoxShape3D_8vrlf")

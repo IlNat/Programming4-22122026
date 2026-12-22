@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://nhqruf02glgn" path="res://scenes/Table.tscn" id="3_7182s"]
+[ext_resource type="PackedScene" uid="uid://cy4rugnuhjg3v" path="res://scenes/Chair.tscn" id="4_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/Book.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://bg8njamoojr4k" path="res://scenes/LockedDoor.tscn" id="5_tpwpp"]
+[ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/Note.tscn" id="6_t7and"]
+[ext_resource type="PackedScene" uid="uid://7abvr2nuuhms" path="res://scenes/GameManager.tscn" id="7_ruw3y"]
+[ext_resource type="PackedScene" uid="uid://ceknu1crx0s8i" path="res://scenes/KeyItem.tscn" id="10_7ftgl"]
+[ext_resource type="PackedScene" uid="uid://byxpcjy1pnpsy" path="res://scenes/LockedDiary.tscn" id="11_dqloj"]
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="GameManager" parent="." unique_id=1955454829 instance=ExtResource("7_ruw3y")]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Table" parent="Apartment" unique_id=1195656429 instance=ExtResource("3_7182s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.25, 2)
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7081165, -0.07419425, -1.6263146)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.196, -0.076, 8.515)
+
+[node name="LockedDoor" parent="Apartment" unique_id=1234180736 instance=ExtResource("5_tpwpp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.3, -0.08, 1.829)
+
+[node name="Door" parent="Apartment" unique_id=648840628 instance=ExtResource("3_4msxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.1448721, 3.439405)
+
+[node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.13929346, 5.0956354)
+
+[node name="Chairs" type="Node" parent="Apartment" unique_id=1623246519]
+
+[node name="Chair" parent="Apartment/Chairs" unique_id=1022128135 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6813006, 0, -0.98818314)
+
+[node name="Chair2" parent="Apartment/Chairs" unique_id=1151120081 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.311024, -2.3841858e-07, 5.2475433)
+
+[node name="Chair3" parent="Apartment/Chairs" unique_id=1661158232 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 4.1512833, -1.1920929e-07, 6.550126)
+
+[node name="Chair4" parent="Apartment/Chairs" unique_id=1419330606 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.5837622, -2.3841858e-07, 6.382382)
+
+[node name="Chair5" parent="Apartment/Chairs" unique_id=128303368 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.354317, -2.9802322e-07, 7.445918)
+
+[node name="LockedDiary" parent="Apartment" unique_id=1824065395 instance=ExtResource("11_dqloj")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.547, 0.55, 1.977)
+
+[node name="Books" type="Node" parent="Apartment" unique_id=110879194]
+
+[node name="Book" parent="Apartment/Books" unique_id=824504407 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2809188, 0.8960006, -0.21071526)
+BookText = "Цель: Закрепление навыков объектно-ориентированного проектирования, развитие понимания полиморфизма через абстрактные классы и интерфейсы. Формирование навыка проектирования расширяемых игровых систем, где поведение определяется реализуемыми контрактами вместо иерархий наследования.
+"
+
+[node name="Book2" parent="Apartment/Books" unique_id=1288383786 instance=ExtResource("5_gjmho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.572027, 0.8960006, -0.21071526)
+BookText = "Выполняется в индивидуальном порядке. Для выполнения задания используется последняя официальная версия движка Godot Engine 4.7 с установленным .NET SDK. Проект должен быть написан на C#. Ожидаемое время выполнения - 90–180 минут активной работы для студента, недавно начавшего работать с C#. Задание намеренно сфокусировано на понимании наследования, а не на геймплее или визуале. Спрайты могут быть примитивными, анимации, аудио и интерфейсы не требуются.
+"
+
+[node name="Book3" parent="Apartment/Books" unique_id=2128223807 instance=ExtResource("5_gjmho")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.318961, 0.89600074, 6.980587)
+BookText = "Скоро новый год..."
+
+[node name="Notes" type="Node" parent="Apartment" unique_id=228150670]
+
+[node name="Note" parent="Apartment/Notes" unique_id=1784815312 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.8427472, 0.89600074, -0.14244995)
+NoteText = "Студентам предлагается создать 3D-сцену от первого лица, в которой присутствует логика взаимодействия с объектами через RayCast3D из центра камеры. Все взаимодействия игрока с объектами осуществляется через интерфейсы. На сцене должны присутствовать объекты, реализующие как только один интерфейс, так и сразу несколько интерфейсов"
+
+[node name="Note2" parent="Apartment/Notes" unique_id=1388545537 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7049805, 0.67137367, -2.4921916)
+NoteText = "бубубу бле бле бле бла бла бла"
+
+[node name="Note3" parent="Apartment/Notes" unique_id=1645959144 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.766767, 0.67137367, -2.4921916)
+NoteText = "бибиби"
+
+[node name="Note4" parent="Apartment/Notes" unique_id=1319285299 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.42216706, 0.67137367, -2.4921916)
+NoteText = "Записка 4 ничего осмысленного не принесла..."
+
+[node name="Note5" parent="Apartment/Notes" unique_id=29502901 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.02528, 0.67137367, 9.467975)
+NoteText = "Ну здесь могла быть ваша реклама.."
+
+[node name="Note6" parent="Apartment/Notes" unique_id=6034627 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.231728, 0.67137367, 9.467975)
+NoteText = "В 6-й записке мог быть анекдот..."
+
+[node name="Note7" parent="Apartment/Notes" unique_id=931790497 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.384683, 0.67137367, 9.467975)
+NoteText = "7-я записка ничего не значит, наверное"
+
+[node name="Note8" parent="Apartment/Notes" unique_id=999077692 instance=ExtResource("6_t7and")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.403023, 0.67137367, 9.467975)
+NoteText = "Победная!
+"
+
+[node name="DoorKey" parent="Apartment" unique_id=702730566 instance=ExtResource("10_7ftgl")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1.5, 0.9, -0.2)
+
+[node name="DiaryKey" parent="Apartment" unique_id=1061092686 instance=ExtResource("10_7ftgl")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 3.8, 0.9, -0.2)
+KeyId = "diary_key"

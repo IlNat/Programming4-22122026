@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://3py41yo5r2kj"]
+
+[ext_resource type="Script" uid="uid://5c8yeisn0dbk" path="res://scripts/Note.cs" id="1_b5sp0"]
+[ext_resource type="PackedScene" uid="uid://df7dmjeog87hg" path="res://scenes/ReadingWindow.tscn" id="2_lxu8l"]
+[ext_resource type="PackedScene" uid="uid://dwm6ryffsljb8" path="res://resources/note/Note.glb" id="3_vrulo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1vivr"]
+
+[node name="Note" type="StaticBody3D" unique_id=1784815312]
+script = ExtResource("1_b5sp0")
+NoteText = "Пустая записка.."
+ReadingWindowScene = ExtResource("2_lxu8l")
+
+[node name="NoteSketchfab" parent="." unique_id=1328494542 instance=ExtResource("3_vrulo")]
+transform = Transform3D(-4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="NoteCollision" type="CollisionShape3D" parent="." unique_id=1930271526]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_1vivr")

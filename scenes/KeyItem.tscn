@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ceknu1crx0s8i"]
+
+[ext_resource type="Script" uid="uid://cc321ksc3hyyr" path="res://scripts/KeyItem.cs" id="1_c3jyw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1vivr"]
+radius = 0.015
+height = 0.065
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
+radius = 0.1
+height = 0.2
+
+[node name="Key" type="StaticBody3D" unique_id=2142053651]
+script = ExtResource("1_c3jyw")
+
+[node name="KeyMesh" type="MeshInstance3D" parent="." unique_id=1315929858]
+mesh = SubResource("CapsuleMesh_1vivr")
+
+[node name="KeyCollision" type="CollisionShape3D" parent="." unique_id=787971260]
+shape = SubResource("CapsuleShape3D_1vivr")
