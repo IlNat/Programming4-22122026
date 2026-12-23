@@ -26,6 +26,7 @@ public partial class PlayerInteractor : Node
         _player = GetParent<Player>();
         _inventory = _player.GetNode<Inventory>("Inventory");
         _rayCast = _player.GetNode<RayCast3D>("Camera3D/RayCast3D");
+        _rayCast.AddException(_player); // луч не должен попадать в самого игрока
         _targetLabel = _player.GetNode<Label>("CanvasLayer/CameraLabel");
     }
 
@@ -64,7 +65,7 @@ public partial class PlayerInteractor : Node
         return _rayCast.GetCollider();
     }
 
-    /// Показывает по центру экрана сообщение или название объекта, с которым можно взаимодействовать.
+    /// Показывает по центру экрана сообщение или название объекта, с которым можно взаимодействовать. 
     private void UpdateTargetLabel()
     {
         if (_player.IsControlDisabled)
@@ -175,7 +176,7 @@ public partial class PlayerInteractor : Node
         _openedReader = null;
     }
 
-    /// Кладёт предмет в инвентарь и сообщает предмету о подборе. 
+    /// Кладёт предмет в инвентарь и сообщает предмету о подборе.
     private void Collect(ICollectible item)
     {
         _inventory.Add(item.ItemId, item.Amount);

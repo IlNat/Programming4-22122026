@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cndexqs2edwli"]
+
+[ext_resource type="Script" uid="uid://cdv2vgfjokafh" path="res://scripts/GhostEnemy.cs" id="1_7u3ic"]
+[ext_resource type="Script" uid="uid://313h6cpfrgaj" path="res://scripts/MoveComponent.cs" id="2_xrxcc"]
+[ext_resource type="Script" uid="uid://eu16grfsiqdn" path="res://scripts/VisibilityComponent.cs" id="3_s5pdv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1vivr"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7u3ic"]
+no_depth_test = true
+albedo_color = Color(0.8117647, 1, 1, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1vivr"]
+radius = 5.0
+
+[node name="Ghost" type="CharacterBody3D" unique_id=849609253]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_7u3ic")
+
+[node name="GhostCollision" type="CollisionShape3D" parent="." unique_id=2079361983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1vivr")
+
+[node name="GhostMesh" type="MeshInstance3D" parent="." unique_id=977948039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_1vivr")
+surface_material_override/0 = SubResource("StandardMaterial3D_7u3ic")
+
+[node name="MoveComponent" type="Node" parent="." unique_id=1187852000]
+script = ExtResource("2_xrxcc")
+StopDistance = 0.8
+
+[node name="VisibilityComponent" type="Node" parent="." unique_id=208310034]
+script = ExtResource("3_s5pdv")
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=2092473242]
+collision_layer = 0
+
+[node name="DetectionAreaCollision" type="CollisionShape3D" parent="DetectionArea" unique_id=148227253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CylinderShape3D_1vivr")

@@ -4,17 +4,25 @@
 [ext_resource type="Script" uid="uid://v3efnu4n2olm" path="res://scripts/Inventory.cs" id="2_dqkch"]
 [ext_resource type="Script" uid="uid://bnypjde3saptv" path="res://scripts/PlayerMovement.cs" id="3_qlg0r"]
 [ext_resource type="Script" uid="uid://c2sievpiykc5p" path="res://scripts/PlayerInteractor.cs" id="4_tuyoq"]
+[ext_resource type="Script" uid="uid://ca73p68ya8l2c" path="res://scripts/PlayerWeapon.cs" id="5_fjrip"]
 [ext_resource type="Script" uid="uid://v18lbakb8ecr" path="res://scripts/NotesCounter.cs" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://c4c2s0sw1cjqn" path="res://scripts/AmmoCounter.cs" id="7_smehm"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1vivr"]
 radius = 0.037597656
 height = 1.3516235
 
+[sub_resource type="BoxMesh" id="BoxMesh_1vivr"]
+size = Vector3(0.05, 0.05, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fjrip"]
+size = Vector3(0.05, 0.05, 0.15)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
 radius = 0.19580078
 height = 1.3400879
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=4254125]
+[node name="Player" type="CharacterBody3D" unique_id=4254125]
 script = ExtResource("1_4flbx")
 metadata/_custom_type_script = "uid://dyq12aj7s6o1h"
 
@@ -27,6 +35,9 @@ script = ExtResource("3_qlg0r")
 [node name="PlayerInteractor" type="Node" parent="." unique_id=1298099169]
 script = ExtResource("4_tuyoq")
 
+[node name="PlayerWeapon" type="Node" parent="." unique_id=382571002]
+script = ExtResource("5_fjrip")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=975216192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013514757, 0.68663156, 0.03594348)
 mesh = SubResource("CapsuleMesh_1vivr")
@@ -37,6 +48,22 @@ current = true
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=899960711]
 target_position = Vector3(0, 0, -2)
+collision_mask = 3
+
+[node name="ShootRay" type="RayCast3D" parent="Camera3D" unique_id=9506308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12929797, 0)
+target_position = Vector3(0, 0, -30)
+collision_mask = 3
+
+[node name="Pistol" type="Node3D" parent="Camera3D" unique_id=905757124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, -0.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D/Pistol" unique_id=323755595]
+mesh = SubResource("BoxMesh_1vivr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Camera3D/Pistol" unique_id=402091703]
+transform = Transform3D(1, 0, 0, 0, -0.34202012, 0.9396926, 0, -0.9396926, -0.34202012, 0, -0.086, 0.1)
+mesh = SubResource("BoxMesh_fjrip")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1406039146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6844686, 0)
@@ -71,3 +98,12 @@ offset_bottom = -26.0
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="LabelAmmo" type="Label" parent="CanvasLayer" unique_id=100210522]
+offset_left = 994.0
+offset_top = 571.0
+offset_right = 1034.0
+offset_bottom = 594.0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_smehm")
